@@ -1,0 +1,88 @@
+---
+import { CRAFTSMANSHIP_PILLARS } from '../data/site';
+---
+
+<section
+  id="craftsmanship"
+  class="scroll-mt-20 relative overflow-hidden bg-espresso-deep text-[#F5F1EA]"
+>
+  <!-- Background Moody Macro Photography -->
+  <div class="absolute inset-0">
+    <img
+      src="/images/craftsmanship-detail.jpg"
+      alt="Close-up walnut cabinetry joinery and bespoke millwork craftsmanship by Stream Interior Designs"
+      loading="lazy"
+      class="h-full w-full object-cover object-center opacity-90"
+    />
+    <!-- Balanced Left & Right Dark Espresso Vignettes -->
+    <div class="absolute inset-0 bg-gradient-to-r from-[#130E0A]/92 via-[#130E0A]/35 to-[#130E0A]/92" />
+    <div class="absolute inset-0 bg-[#130E0A]/20" />
+  </div>
+
+  <!-- Foreground Content -->
+  <div class="relative z-10 mx-auto max-w-[1280px] px-6 sm:px-10 lg:px-14 py-20 lg:py-24">
+    <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-12 lg:gap-8 min-h-[340px]">
+      <!-- Left Editorial Copy -->
+      <div class="lg:col-span-4 reveal">
+        <p class="eyebrow text-[#C9BCAA] mb-4">CRAFTSMANSHIP</p>
+        <h2 class="font-serif text-[2.25rem] sm:text-[2.65rem] font-normal leading-[1.1] tracking-[-0.015em] text-[#FAF7F2]">
+          Made to
+          <span class="block">Last a Lifetime</span>
+        </h2>
+        <p class="mt-4 max-w-[330px] text-[0.875rem] font-light leading-[1.68] text-[#DED5C9]/85">
+          We combine precision modular fabrication with refined interior styling—crafting bespoke kitchens, closets, and window treatments with a class that stands the test of time.
+        </p>
+        <div class="mt-7">
+          <a href="#showroom" class="btn-ivory">
+            <span>Our Story</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Center Breathing Space for Macro Joinery Photo -->
+      <div class="hidden lg:block lg:col-span-5" aria-hidden="true"></div>
+
+      <!-- Right 3 Circular Icon Pillars -->
+      <div class="lg:col-span-3 reveal">
+        <div class="flex flex-col divide-y divide-[#F5F1EA]/12">
+          {
+            CRAFTSMANSHIP_PILLARS.map((pillar) => (
+              <div class="flex items-center gap-4 py-5 first:pt-0 last:pb-0">
+                <div class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#F5F1EA]/25 bg-[#130E0A]/45 text-[#F5F1EA]/90 backdrop-blur-xs">
+                  {pillar.icon === 'materials' && (
+                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                      <path d="M2 17l10 5 10-5" />
+                      <path d="M2 12l10 5 10-5" />
+                    </svg>
+                  )}
+                  {pillar.icon === 'craft' && (
+                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <circle cx="12" cy="8" r="4" />
+                      <path d="M6 20v-1a6 6 0 0 1 12 0v1" />
+                    </svg>
+                  )}
+                  {pillar.icon === 'tailored' && (
+                    <svg class="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z" />
+                      <path d="M12 12l8-4.5" />
+                      <path d="M12 12v9" />
+                      <path d="M12 12L4 7.5" />
+                    </svg>
+                  )}
+                </div>
+                <div>
+                  <p class="text-[0.875rem] font-normal leading-[1.35] text-[#FAF7F2]">
+                    {pillar.line1}
+                    <span class="block text-[#E2D9CC]/90">{pillar.line2}</span>
+                  </p>
+                </div>
+              </div>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

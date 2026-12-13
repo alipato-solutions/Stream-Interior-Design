@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, Cambria, "Times New Roman", serif;
+  --font-brand: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-cream: #F6F4EF;
+  --color-ivory: #FAF8F4;
+  --color-surface: #EFECE5;
+  --color-espresso: #1A1410;
+  --color-espresso-deep: #130E0A;
+  --color-espresso-warm: #2A2019;
+  --color-ink: #1E1915;
+  --color-muted: #6C6359;
+  --color-eyebrow: #9A8F81;
+  --color-hairline: #DDD6CA;
+  --color-bronze: #8E6E4E;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-cream);
+    color: var(--color-ink);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #2A2019;
+    color: #F6F4EF;
+  }
+}
+
+/* Signature Roman Arch Image Frame (matching NEXORA aesthetic) */
+.arch-card-media {
+  border-radius: 999px 999px 6px 6px;
+  overflow: hidden;
+}
+
+/* Subtle editorial button hover transitions */
+.btn-ivory {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: #F5F2EC;
+  color: #1D1814;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.75rem 1.375rem;
+  border-radius: 4px;
+  transition: background-color 220ms ease, transform 220ms ease, box-shadow 220ms ease;
+}
+
+.btn-ivory:hover {
+  background-color: #FFFFFF;
+  transform: translateY(-1px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  background-color: transparent;
+  color: #1E1915;
+  border: 1px solid #C9C1B4;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  padding: 0.7rem 1.3rem;
+  border-radius: 4px;
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+.btn-outline:hover {
+  border-color: #1E1915;
+  background-color: #1E1915;
+  color: #F6F4EF;
+}
+
+/* Eyebrow micro-label */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Hero slide crossfade */
+.hero-slide {
+  transition: opacity 900ms cubic-bezier(0.22, 1, 0.36, 1), transform 1400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 700ms cubic-bezier(0.22, 1, 0.36, 1), transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes editorialFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.editorial-fade-in {
+  animation: editorialFadeIn 480ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
